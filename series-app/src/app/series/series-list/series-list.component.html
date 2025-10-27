@@ -1,0 +1,49 @@
+<div class="container my-4">
+
+  <!-- Encabezado turquesa (como la Fig. 1) -->
+  <div class="d-flex align-items-center px-3 py-2 mb-3" style="background:#18a0a6; color:#fff; border-radius:4px;">
+    <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="TV" style="height:36px" class="mr-2">
+    <h4 class="m-0">TV Series</h4>
+  </div>
+
+  <div class="row">
+    <!-- Tabla -->
+    <div class="col-md-6">
+      <table class="table table-hover">
+        <thead class="thead-light" style="background:#1583a1;color:#fff;">
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Channel</th>
+            <th scope="col">Seasons</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let s of series" (click)="pick(s)">
+            <th scope="row">{{ s.id }}</th>
+            <td><a href="javascript:void(0)" class="text-primary" style="text-decoration: underline;">{{ s.name }}</a></td>
+            <td>{{ s.channel }}</td>
+            <td>{{ s.seasons }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="mt-3 mb-0">
+        <strong>Seasons average:</strong> {{ avgSeasons }}
+      </p>
+    </div>
+
+    <!-- (Opcional) Card de detalle a la derecha -->
+    <div class="col-md-6" *ngIf="selected">
+      <div class="card shadow-sm">
+        <img [src]="selected.poster" class="card-img-top" [alt]="selected.name" style="object-fit:cover; max-height:420px;">
+        <div class="card-body">
+          <h5 class="card-title">{{ selected.name }}</h5>
+          <p class="card-text">{{ selected.description }}</p>
+          <a [href]="selected.webpage" target="_blank" rel="noopener">See more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
